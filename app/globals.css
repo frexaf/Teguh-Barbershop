@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import '@tokoqu/theme/theme.css';
+
+@source '../node_modules/@tokoqu/ui/dist';
+@source '../node_modules/@tokoqu/cms/dist';
+
+/*
+ * Faraway's signature look — "Editorial Mono". Scoped to this template only by
+ * overriding the shared design tokens at :root (wins over @theme).
+ *
+ * 1) Sharp corners everywhere (radius → 0).
+ * 2) Warm neutral palette: off-white paper + ink, emerald used only as a small
+ *    accent. Big flat color is intentionally avoided.
+ * 3) Typography: Archivo (grotesk) for everything, Fraunces (serif) for display.
+ */
+:root {
+  /* Sharp corners */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  /* Warm editorial neutrals */
+  --color-surface: #faf9f6;
+  --color-surface-muted: #efede6;
+  --color-border: #e1ded5;
+  --color-foreground: #1c1b19;
+  --color-foreground-muted: #6e6b63;
+
+  /* Fonts (set by next/font on <html>) */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+}
+
+/* Serif display family — wordmark + big headings. */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Editorial micro-label: small, uppercase, widely tracked. */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+/* Hide the scrollbar on the horizontal category strip. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
