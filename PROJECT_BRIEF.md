@@ -1,4 +1,5 @@
 # PROJECT BRIEF — UI/Design Redesign
+
 ## Barber Teguh — Barbershop & Grooming Pria
 
 ---
@@ -36,26 +37,30 @@ Barber Teguh adalah barbershop & grooming pria yang menyediakan layanan potong r
 ## Yang HARUS Diubah
 
 ### 1. Warna & Palet
-| Token | Saat Ini | Target |
-|-------|----------|--------|
-| `primaryColor` | `#0F766E` emerald | `#1A1A1A` charcoal hitam |
-| `accentColor` | `#D4A24E` gold | `#B8860B` emas vintage (amber) |
-| `--color-surface` | `#faf9f6` | `#F5F3EF` krem tulang |
-| `--color-surface-muted` | `#efede6` | `#E7E2D9` abu hangat muda |
-| `--color-foreground` | `#1c1b19` | `#141414` hitam pekat |
-| `--color-foreground-muted` | `#6e6b63` | `#57534E` abu batu |
-| `--color-border` | `#e1ded5` | `#D6CFC2` border krem gelap |
+
+| Token                      | Saat Ini          | Target                         |
+| -------------------------- | ----------------- | ------------------------------ |
+| `primaryColor`             | `#0F766E` emerald | `#1A1A1A` charcoal hitam       |
+| `accentColor`              | `#D4A24E` gold    | `#B8860B` emas vintage (amber) |
+| `--color-surface`          | `#faf9f6`         | `#F5F3EF` krem tulang          |
+| `--color-surface-muted`    | `#efede6`         | `#E7E2D9` abu hangat muda      |
+| `--color-foreground`       | `#1c1b19`         | `#141414` hitam pekat          |
+| `--color-foreground-muted` | `#6e6b63`         | `#57534E` abu batu             |
+| `--color-border`           | `#e1ded5`         | `#D6CFC2` border krem gelap    |
 
 ### 2. Typography
+
 - **Display**: **Oswald** (condensed, tegas, maskulin)
 - **Body**: **Inter** (mudah dibaca)
 - Heading: Oswald Medium/Bold — sering uppercase
 - Body: Inter Regular/Medium
 
 ### 3. Border Radius
+
 - Tegas/sharp: `--radius-sm: 2px`, `--radius-md: 4px`, `--radius-lg: 6px`
 
 ### 4. Konten site.config.ts
+
 ```ts
 businessName: 'Barber Teguh'
 tagline: 'Potongan rapi, gaya maskulin — booking jadwal cukurmu lewat WhatsApp.'
@@ -72,6 +77,7 @@ address: [alamat asli Barber Teguh]
 ## Design Reference
 
 **Style target:** Classic masculine barbershop
+
 - Palet charcoal gelap + emas/amber vintage + latar krem tulang
 - Sudut tegas (2-6px) untuk kesan solid & maskulin
 - Font Oswald condensed uppercase untuk heading — gagah dan berkarakter
@@ -82,29 +88,33 @@ address: [alamat asli Barber Teguh]
 ## Checklist Pekerjaan
 
 ### Priority 1 — WAJIB
-- [ ] Isi semua data nyata di `config/site.config.ts`
-- [ ] Ganti warna ke charcoal + emas vintage
-- [ ] Update `app/globals.css` — dark vintage palette + Oswald/Inter
-- [ ] Update `app/layout.tsx` — font loader Oswald & Inter
-- [ ] Atur border radius tegas (2-6px)
-- [ ] Isi `data/products.ts` dengan layanan & produk nyata sesuai kategori:
+
+- [✅] Isi semua data nyata di `config/site.config.ts`
+- [✅] Ganti warna ke charcoal + emas vintage
+- [✅] Update `app/globals.css` — dark vintage palette + Oswald/Inter
+- [✅] Update `app/layout.tsx` — font loader Oswald & Inter
+- [✅] Atur border radius tegas (2-6px)
+- [✅] Isi `data/products.ts` dengan layanan & produk nyata sesuai kategori:
   - **Layanan**: Potong Rambut Reguler (Rp15.000), Potong Rambut Premium (Rp25.000), Potong Rambut Anak (Rp12.000), Cukur Jenggot & Kumis (Rp10.000), Keramas (Rp5.000), Hair Styling (Rp10.000), Creambath Rambut (Rp30.000), Paket Grooming Lengkap (Rp40.000)
   - **Produk**: Pomade Water Based (Rp45.000), Hair Tonic (Rp35.000)
-- [ ] Ganti cover image ke foto barbershop
-- [ ] Ganti `bankAccount.accountName` dari "Faraway Label"
+- [✅] Ganti cover image ke foto barbershop
+- [✅] Ganti `bankAccount.accountName` dari "Faraway Label"
 
 ### Priority 2 — PENTING
-- [ ] Tagline yang menekankan kerapian & pengalaman grooming
-- [ ] Verifikasi checkout/booking WhatsApp
+
+- [✅] Tagline yang menekankan kerapian & pengalaman grooming
+- [✅] Verifikasi checkout/booking WhatsApp
 
 ### Priority 3 — ENHANCEMENT (Opsional)
-- [ ] Kategori "Layanan" vs "Produk" (pomade, minyak jenggot)
-- [ ] Paket membership / potong berlangganan
-- [ ] Info jam buka & antrian
+
+- [] Kategori "Layanan" vs "Produk" (pomade, minyak jenggot)
+- [] Paket membership / potong berlangganan
+- [] Info jam buka & antrian
 
 ### Testing
-- [ ] Test mobile responsiveness
-- [ ] Test order/booking flow dan chat WA
+
+- [✅] Test mobile responsiveness
+- [✅] Test order/booking flow dan chat WA
 
 ---
 
@@ -117,12 +127,12 @@ A: Ya. Manfaatkan `data/products.ts` untuk mendaftar layanan (nama layanan, desk
 
 ## File Utama yang Akan Diubah
 
-| File | Perubahan |
-|------|-----------|
-| `config/site.config.ts` | Warna, data bisnis, WA nyata |
-| `app/globals.css` | Dark vintage palette, Oswald & Inter |
-| `app/layout.tsx` | Font loader |
-| `data/products.ts` | Layanan & produk grooming |
+| File                    | Perubahan                            |
+| ----------------------- | ------------------------------------ |
+| `config/site.config.ts` | Warna, data bisnis, WA nyata         |
+| `app/globals.css`       | Dark vintage palette, Oswald & Inter |
+| `app/layout.tsx`        | Font loader                          |
+| `data/products.ts`      | Layanan & produk grooming            |
 
 ---
 

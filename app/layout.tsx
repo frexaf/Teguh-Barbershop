@@ -1,48 +1,52 @@
-import type { Metadata, Viewport } from 'next'
-import { Archivo, Fraunces } from 'next/font/google'
-import './globals.css'
-import { siteConfig } from '@/config/site.config'
+import type { Metadata, Viewport } from "next";
+import { Oswald, Inter } from "next/font/google";
+import "./globals.css";
+import { siteConfig } from "@/config/site.config";
 
 // Archivo — neutral grotesk for all UI/body text (editorial, slightly condensed).
-const archivo = Archivo({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-archivo',
-})
+const oswald = Oswald({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-oswald",
+});
 
-// Fraunces — high-contrast serif used only for the wordmark and big display
+// Inter — high-contrast serif used only for the wordmark and big display
 // headings, for that premium fashion-editorial feel.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-fraunces',
-  weight: ['500', '600', '700'],
-})
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+  weight: ["500", "600", "700"],
+});
 
 export const metadata: Metadata = {
   title: siteConfig.businessName,
   description: siteConfig.tagline,
-}
+};
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-}
+};
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="id"
-      className={`${archivo.variable} ${fraunces.variable}`}
+      className={`${oswald.variable} ${inter.variable}`}
       style={
         {
-          '--brand': siteConfig.primaryColor,
-          '--accent': siteConfig.accentColor,
+          "--brand": siteConfig.primaryColor,
+          "--accent": siteConfig.accentColor,
         } as React.CSSProperties
       }
     >
       <body>{children}</body>
     </html>
-  )
+  );
 }
